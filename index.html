@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Je professionele vingerafdruk</title>
+<meta name="claude:search" content="Interactieve uitleg in eenvoudig Nederlands van het PI-model (professionele identiteit). Je tikt op een deel van het ronde model, dat deel schuift eruit en krijgt uitleg, een voorbeeld en een vraag. Elk antwoord kleurt een lijn van een vingerafdruk. Groen, geel en oranje cirkelmodel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151b13);--ink:light-dark(#1d271a,#f1f4ea);--geel:#f6c83a;--or:#ea6b1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,svg text{font-family:Gabarito,Figtree,sans-serif;font-weight:600}
+h1,h2{line-height:1.05;margin:0}
+button{font:600 16px Figtree,sans-serif;min-height:44px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(100vh,860px)}
+#links{padding:24px clamp(16px,3vw,48px);display:flex;flex-direction:column}
+h1{font-size:clamp(32px,4vw,48px)}
+#links>p{margin:6px 0 0}
+#model{width:100%;max-height:74vh;margin:auto;display:block;overflow:visible}
+#knop{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#paneel{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;background:var(--k);color:var(--t);transition:background .35s}
+#paneel h2{font-size:clamp(32px,3.6vw,46px)}
+#zin{font-size:21px;line-height:1.35;margin:12px 0 0}
+#paneel h3{font-size:17px;margin:18px 0 2px}#paneel p{max-width:34em}#vb,#vr{margin:0}
+#paneel label{display:block}
+#paneel input{width:100%;height:48px;margin-top:8px;border:0;border-radius:10px;padding:0 14px;font:16px Figtree,sans-serif;background:#fff;color:#1d271a}
+#nav{display:flex;gap:8px;margin-top:20px}
+#model g.d{cursor:pointer;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s;outline:none}
+#model g.d:focus-visible{filter:drop-shadow(0 0 5px var(--or))}
+#model text{font-size:27px;text-anchor:middle;pointer-events:none}
+#alles{transition:transform .45s}
+#model.kies g.d{opacity:.28}#model.kies g.d.aan{opacity:1}
+#model.kies g.d.aan,#model.open g.d{transform:translate(var(--x),var(--y))}
+#model.open #alles{transform:scale(.88)}
+@media(max-width:760px){main{display:block}#links{padding:16px 16px 14px}#model{margin:2px 0 6px;max-height:none}#paneel{min-height:430px;justify-content:flex-start}#zin{font-size:19px}}
+</style>
+<main>
+<section id="links"><h1>Wie ben jij in je werk?</h1><p>Tik op een deel van het model. Het schuift eruit en legt zichzelf uit.</p>
+<svg id="model" viewBox="-402 -345 804 690" role="group" aria-label="Model van professionele identiteit"><g id="alles"></g></svg>
+<div id="knop"><button id="b-ik" aria-pressed="false">Ik</button><button id="b-wij" aria-pressed="false">Wij</button><button id="b-open" aria-pressed="false">Haal uit elkaar</button></div></section>
+<section id="paneel" aria-live="polite"><h2 id="naam"></h2><p id="zin"></p><h3 id="vbk">Voorbeeld</h3><p id="vb"></p>
+<div id="vraag"><h3>Vraag aan jou</h3><label for="antw" id="vr"></label><input id="antw" maxlength="90" placeholder="Een paar woorden is genoeg" autocomplete="off"></div>
+<div id="nav"><button id="terug">Vorige</button><button id="verder">Volgende</button></div></section>
+</main>
+<style>
+#af{background:#26331f;color:#f4f6ee;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);padding:clamp(32px,5vw,72px) max(16px,5vw);align-items:center}
+#af h2{font-size:clamp(32px,4vw,46px)}#groot{display:block;width:100%;max-width:340px;margin:20px auto 0}
+#lijst{list-style:none;margin:0 0 18px;padding:0}
+#lijst button{width:100%;border:0;border-bottom:1px solid #ffffff3a;border-radius:0;padding:10px 0;display:grid;grid-template-columns:9.5em 1fr;gap:12px;text-align:left;align-items:baseline}
+#lijst span{font-weight:400;overflow-wrap:anywhere;color:#c9d3bf}#lijst .ja{color:#ff9d5c}
+footer{padding:20px max(16px,5vw);font-size:14px}
+@media(max-width:760px){#af{grid-template-columns:minmax(0,1fr)}#groot{max-width:240px}}
+</style>
+<section id="af"><div><h2>Jouw vingerafdruk</h2><p id="tel"></p><svg id="groot" viewBox="-110 -145 220 290" aria-hidden="true"></svg></div>
+<div><ul id="lijst"></ul><button id="kopie">Kopieer mijn antwoorden</button></div></section>
+<footer>Naar het PI-model uit Je Binnenste Buiten (Manon Ruijters e.a.), in eigen simpele woorden. Sam is een verzonnen stagiair. Je antwoorden blijven alleen in deze browser.</footer>
+<script>{
+const G='#f6c83a',O='#ea6b1f',I='#1d271a',W='#fff',A='#4c5f3e',B='#93ad83',C='#58734a',D='#2c3a27';
+// id, naam, kleur, tekst, verschuiving x/y, zin, voorbeeld, vraag
+const P=[
+['kern','De vingerafdruk',O,I,0,0,'Dit ben jij als professional. Alle delen samen maken een afdruk die niemand anders heeft.','Twee stagiairs doen hetzelfde werk. Toch pakken ze het anders aan, omdat ze andere mensen zijn.',''],
+['mat','Materieel zelf',A,W,-26,14,'Alles waarvan jij zegt: dit is van mij, hier zorg ik voor.','Sam zegt “mijn project” en “mijn klant”. Gaat het mis, dan raakt dat Sam.','Wat in je werk voelt echt als van jou?'],
+['spi','Spiritueel zelf',A,W,0,28,'Wat je drijft: wat je belangrijk vindt en waar je in gelooft. Het gaat dus niet per se over religie.','Sam wil dat werk nut heeft. Een klus zonder duidelijk doel kost Sam veel energie.','Waar kom jij je bed voor uit?'],
+['soc','Sociaal zelf',A,W,26,14,'De groepen waar je bij hoort.','Sam is student, teamgenoot bij voetbal en lid van een projectgroep.','Bij welke groepen hoor jij?'],
+['pra','Praktijktheorie',B,I,-24,16,'Jouw eigen idee over hoe je werk goed doet. Je eigen vuistregels.','Sam denkt: eerst met de gebruiker praten, dan pas iets bedenken.','Wat is jouw vaste regel als je iets aanpakt?'],
+['exp','Expertisegebied',B,I,0,28,'Waar jij goed in bent en waar mensen jou voor vragen.','Moet een rommelig probleem helder worden? Dan komt het team bij Sam.','Waarvoor kloppen anderen bij jou aan?'],
+['ken','Kennisbasis',B,I,24,16,'Wat je weet over je vak, en hoe je daar steeds iets bij leert.','Sam kent een paar modellen van school en leert het meest door te doen.','Welke kennis gebruik jij het vaakst?'],
+['pro','Professioneel frame',C,W,0,-20,'De bril van je vak: wat jij en je vakgenoten samen goed werk vinden.','Een ontwerper wil testen met gebruikers. Een boekhouder wil dat elk cijfer klopt. Andere bril.','Wat vindt jouw vakgebied goed werk?'],
+['ins','Institutioneel frame',D,W,0,-30,'De regels en waarden van de organisaties waar je mee te maken hebt, en hoe jij daarmee omgaat.','De opleiding wil een verslag met bronnen. Het stagebedrijf wil snel een oplossing. Sam zit ertussen.','Welke regel op je werk of school bepaalt veel voor jou?'],
+['vak','Vakgenoten',G,I,-8,-26,'De mensen met wie je direct samenwerkt.','Links staan de mensen om je heen. De gestippelde vorm rechts kun je lezen als collega’s die je later nog krijgt.','Van welke collega leer jij het meest?'],
+['omg','Omgeving',O,I,0,0,'De samenleving om alles heen. Die verandert en vindt iets van jouw werk.','Energie wordt duurder en mensen willen duurzaam wonen. Daardoor verandert ook het werk van Sam.','Welke verandering in de wereld raakt jouw werk?'],
+['tijd','De tijdlijn',O,I,0,0,'Je ontwikkeling: van vroeger, via nu, naar later. Je bent nooit af.','De gele figuurtjes worden steeds voller. Zo kun je zien dat jij groeit door wat je meemaakt.','Welk moment heeft jou in je werk of studie veranderd?']];
+const X={ik:['Ik: de onderste helft',A,W,'Alles onder de oranje lijn gaat over jou zelf.','De buitenste ring is wie je bent als mens. De binnenste ring is wie je bent in je vak.',['mat','spi','soc','pra','exp','ken','kern']],
+wij:['Wij: de bovenste helft',C,W,'Alles boven de oranje lijn deel je met anderen.','Dat zijn je vakgenoten, de bril van je vak en de regels van organisaties.',['pro','ins','vak','kern']],
+open:['Alle delen los',G,I,'Het model is een mens in lagen, met de wereld eromheen.','Boven: wij. Onder: ik. In het midden: jouw vingerafdruk. De lijn erdoorheen: je groei.',P.map(p=>p[0])]};
+const $=i=>document.getElementById(i),Q=P.filter(p=>p[8]);
+let nu='kern',ant={};
+try{ant=JSON.parse(localStorage.getItem('pi-antw'))||{}}catch(e){}
+const T=(x,y,r,k=W)=>r.map((s,i)=>`<text x="${x}" y="${y+i*27}" fill="${k}">${s}</text>`).join('');
+const half=(r,y)=>`M${-r} ${y}A${r} ${r} 0 0 1 ${r} ${y}`;
+const pt=(r,a)=>{a*=Math.PI/180;return `${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`};
+const sec=(r,q,a,b)=>`M${pt(r,a)}A${r} ${r} 0 0 1 ${pt(r,b)}L${pt(q,b)}A${q} ${q} 0 0 0 ${pt(q,a)}Z`;
+const R=290,S=170;
+const ribbels=(s,vol,leeg,w)=>Q.map((p,i)=>{const n=(i+1)/11;let d='';
+ for(let a=0;a<=340;a+=10){const h=(a+95+i*31)*Math.PI/180,k=1+.05*Math.sin(h*3+i*.5);d+=(a?'L':'M')+(s*n*.72*Math.cos(h)*k).toFixed(1)+' '+(s*n*Math.sin(h)*k+s*.1*(1-n)).toFixed(1)}
+ return `<path d="${d}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${w}" stroke="${ant[p[0]]?vol:leeg}"/>`}).join('');
+const fig=(x,o)=>`<path transform="translate(${x} 22) scale(1.1)" d="M-15-13L-4-7L7-14Q21-5 17 3Q10 15-3 14L-14 13Q-18 0-15-13Z" fill="${G}" fill-opacity="${o}" stroke="${G}" stroke-width="1.5" ${o<.5?'stroke-dasharray="4 3"':''}/>`;
+const V={
+omg:`<ellipse rx="372" ry="325" fill="none" stroke="#0000" stroke-width="44" pointer-events="stroke"/><ellipse rx="372" ry="325" fill="none" stroke="${O}" stroke-width="7" stroke-dasharray="0 14" stroke-linecap="round"/><rect x="262" y="275" width="140" height="50" fill="#0000"/>`+T(332,310,['omgeving'],'var(--ink)'),
+vak:`<path d="M-400-14A205 205 0 0 1-190-219A290 290 0 0 0-290-14Z" fill="${G}"/><path d="M398-30A190 190 0 0 0 190-219A290 290 0 0 1 288-30Z" fill="${G}" fill-opacity=".35" stroke="${G}" stroke-width="3" stroke-dasharray="8 6"/>`+T(-341,-58,['vak-','genoten'],I),
+ins:`<path d="${half(R,-8)}L${S} -8A${S} ${S} 0 0 0 ${-S} -8Z" fill="${D}" stroke="#7d9270" stroke-width="1"/>`+T(0,-243,['institutioneel','frame']),
+pro:`<path d="${half(S,-8)}Z" fill="${C}"/>`+T(0,-130,['professioneel','frame']),
+mat:`<path d="${sec(R,S,123,180)}" fill="${A}"/>`+T(-215,92,['materieel','zelf']),
+spi:`<path d="${sec(R,S,57,123)}" fill="${A}"/>`+T(0,232,['spiritueel','zelf']),
+soc:`<path d="${sec(R,S,0,57)}" fill="${A}"/>`+T(217,92,['sociaal','zelf']),
+pra:`<path d="${sec(S,0,123,180)}" fill="${B}"/>`+T(-100,58,['praktijk-','theorie'],I),
+exp:`<path d="${sec(S,0,57,123)}" fill="${B}"/>`+T(0,118,['expertise-','gebied'],I),
+ken:`<path d="${sec(S,0,0,57)}" fill="${B}"/>`+T(100,58,['kennis-','basis'],I),
+tijd:`<rect x="-395" y="-20" width="790" height="50" fill="#0000"/>`+[-260,-195,-130,-72,72,130,195,260].map((x,i)=>fig(x,[.15,.25,.4,.65,1,1,1,1][i])).join('')+`<path d="M-385 4Q-200-8 0 0T382-6M362-20L385-6L364 10" fill="none" stroke="${O}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-325" cy="-2" r="13" fill="${O}"/><circle cx="325" cy="-2" r="13" fill="${O}"/>`,
+kern:`<ellipse rx="45" ry="60" transform="rotate(25)" fill="#ffe9dc" stroke="${O}" stroke-width="4"/><g id="mini" transform="rotate(25)"></g>`};
+$('alles').innerHTML=['omg','vak','ins','pro','mat','spi','soc','pra','exp','ken','tijd','kern'].map(k=>{const p=P.find(p=>p[0]==k),o=k>'m'&&k!='omg'&&k!='tijd'&&k!='vak'&&k!='ins'&&k!='pro';
+ const y=['mat','spi','soc','pra','exp','ken'].includes(k)?20:0;
+ return `<g class="d" id="d-${k}" data-k="${k}" role="button" tabindex="0" aria-label="${p[1]}" style="--x:${p[4]}px;--y:${p[5]}px"><g transform="translate(0 ${y})" ${y?'stroke="var(--bg)" stroke-width="0"':''}>${V[k]}</g></g>`}).join('');
+function afdruk(){$('mini').innerHTML=ribbels(53,'#c9480c','#f0b795',2.6);$('groot').innerHTML=`<g transform="rotate(12)">${ribbels(128,'#ff8a3d','#50634a',6)}</g>`;
+ const n=Q.filter(p=>ant[p[0]]).length;$('tel').textContent=n==11?'Hij is compleet. Dit ben jij, voor nu.':`Elk antwoord kleurt een lijn. Je hebt er ${n} van de 11.`;
+ $('lijst').replaceChildren(...Q.map(p=>{const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span');b.textContent=p[1].replace('De t','T');s.textContent=ant[p[0]]||'Nog leeg';if(ant[p[0]])s.className='ja';b.append(s);b.onclick=()=>{toon(p[0]);$('links').scrollIntoView({behavior:'smooth'});};l.append(b);return l}))}
+function toon(k){nu=k;const x=X[k],p=P.find(p=>p[0]==k),aan=x?x[5]:[k];
+ $('paneel').style.cssText=`--k:${x?x[1]:p[2]};--t:${x?x[2]:p[3]}`;
+ $('naam').textContent=x?x[0]:p[1];$('zin').textContent=x?x[3]:p[6];$('vb').textContent=x?x[4]:p[7];
+ $('vbk').textContent=x?'Zo lees je het':k=='vak'||k=='tijd'?'In de tekening':'Voorbeeld';
+ $('vraag').hidden=!!x||!p[8];if(p&&p[8]){$('vr').textContent=p[8];$('antw').value=ant[k]||''}
+ $('model').classList.toggle('open',k=='open');$('model').classList.toggle('kies',k!='open'&&k!='kern');
+ document.querySelectorAll('g.d').forEach(g=>g.classList.toggle('aan',aan.includes(g.dataset.k)));
+ for(const b of['ik','wij','open'])$('b-'+b).setAttribute('aria-pressed',b==k)}
+const stap=n=>{const i=P.findIndex(p=>p[0]==nu);toon(P[i<0?(n>0?1:0):(i+n+P.length)%P.length][0])};
+$('terug').onclick=()=>stap(-1);$('verder').onclick=()=>stap(1);
+for(const b of['ik','wij','open'])$('b-'+b).onclick=()=>toon(nu==b?'kern':b);
+$('alles').onclick=e=>{const g=e.target.closest('g.d');if(g)toon(g.dataset.k)};
+$('alles').onkeydown=e=>{const g=e.target.closest('g.d');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();toon(g.dataset.k)}};
+$('antw').oninput=e=>{const v=e.target.value.trim();if(v)ant[nu]=v;else delete ant[nu];try{localStorage.setItem('pi-antw',JSON.stringify(ant))}catch(_){}afdruk()};
+$('antw').onkeydown=e=>{if(e.key=='Enter')stap(1)};
+$('kopie').onclick=async()=>{let t='Gekopieerd';try{await navigator.clipboard.writeText(Q.map(p=>p[1]+': '+(ant[p[0]]||'-')).join('\n'))}catch(e){t='Kopiëren lukt hier niet'}$('kopie').textContent=t;setTimeout(()=>$('kopie').textContent='Kopieer mijn antwoorden',2000)};
+const start=d=>{if(d?.ant)ant=d.ant;afdruk();toon(d?.nu||'kern')};
+const h=window.claude?.hot;h?.snapshot?.(()=>({ant,nu}));h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
